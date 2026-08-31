@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rajasthan Voter Slip — Sample Creation</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#16202e; --mut:#63718a; --line:#dde3ec;
+  --brand:#1f5fa8; --brand2:#e8f0fb; --ok:#12805c; --warn:#b4590c; --gold:#fbf4dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 "Nirmala UI","Noto Sans Devanagari",system-ui,Segoe UI,sans-serif}
+header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;
+  align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{font-size:19px;margin:0;font-weight:700}
+header .sub{font-size:12.5px;opacity:.85}
+header .sp{flex:1}
+.pill{background:#fff;color:var(--brand);border-radius:999px;padding:5px 14px;
+  font-size:13px;font-weight:700}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.tab{color:#fff;text-decoration:none;padding:6px 16px;border-radius:999px;
+  font-size:14px;font-weight:600;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.16)}
+.tab.on{background:#fff;color:var(--brand);font-weight:700}
+main{max-width:1120px;margin:20px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:16px;display:flex;align-items:center;gap:9px}
+.num{background:var(--brand);color:#fff;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:600}
+select,input[type=text],input[type=number]{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
+  font:inherit;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--brand);outline-offset:-1px}
+select:disabled{background:#f1f3f7;color:#9aa6b8}
+.hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;
+  font-weight:700;background:var(--brand2);color:var(--brand)}
+.badge.warn{background:#fdeee2;color:#b4590c}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.tpl button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px;
+  cursor:pointer;font:inherit;text-align:left;color:var(--ink)}
+.tpl button.on{border-color:var(--brand);background:var(--brand2)}
+.tpl b{display:block;font-size:14px}
+.tpl span{font-size:12px;color:var(--mut)}
+.mini{display:block;margin-top:6px;height:34px}
+.symbtn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);
+  background:#fff;border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit;width:100%}
+.symbtn img{width:34px;height:34px;object-fit:contain}
+.modal{position:fixed;inset:0;background:rgba(12,20,32,.55);display:none;
+  place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.sheet{background:#fff;border-radius:14px;max-width:900px;width:100%;
+  max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet .top{display:flex;align-items:center;gap:10px;padding:12px 18px;
+  border-bottom:1px solid var(--line)}
+.sheet .body{overflow:auto;padding:14px 18px}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.symgrid button{border:2px solid var(--line);background:#fff;border-radius:9px;padding:8px;
+  cursor:pointer;font:inherit;text-align:center;color:var(--ink)}
+.symgrid button:hover{border-color:var(--brand)}
+.symgrid img{width:100%;height:66px;object-fit:contain}
+.symgrid span{display:block;font-size:12px;margin-top:4px}
+.sechead{grid-column:1/-1;font-weight:700;font-size:13px;color:var(--mut);
+  border-bottom:1px solid var(--line);padding-bottom:5px;margin-top:6px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:11px 22px;
+  font:inherit;font-weight:700;cursor:pointer}
+.btn:disabled{background:#a9b6c8;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.sm{padding:8px 14px;font-size:13.5px}
+.btn.wa{background:#128c4a}
+.pick{display:block;border:2px solid var(--line);border-radius:10px;padding:11px 13px;
+  cursor:pointer;margin-bottom:9px;background:#fff}
+.pick.on{border-color:var(--brand);background:var(--brand2)}
+.pick b{font-size:14.5px}
+.pick .amt{float:right;font-weight:700;font-size:16px;color:#0d6b4d}
+.pick .k{display:block}
+.sum{background:#f6f8fb;border:1px solid var(--line);border-radius:9px;
+  padding:10px 12px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.sum b{color:var(--ink)}
+.sizecard{border:2px solid #c9a227;background:#fdf7e3;border-radius:10px;
+  padding:11px 14px;margin:8px 0 10px}
+.szhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.szhead span{font-size:13px;color:#8a6d0b;font-weight:700}
+.szhead b{font-size:22px;color:#6b5307;letter-spacing:.3px}
+.szrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.szrow span{background:#fff;border:1px solid #e6d9a8;border-radius:7px;
+  padding:3px 10px;font-size:12.5px;color:#6b5307;white-space:nowrap}
+.szwhy{font-size:12.5px;color:#8a6d0b;margin-top:7px}
+.slabbox{background:#f2f7ff;border:1px solid #d3e2f5;border-radius:9px;
+  padding:9px 12px;font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.slab{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.slab span{background:#fff;border:1px solid #d3e2f5;border-radius:7px;
+  padding:3px 9px;white-space:nowrap}
+.slab b{color:var(--brand);margin-left:6px}
+.mbox{position:relative}
+.msum{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
+  font:inherit;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.msum:disabled{background:#f1f3f7;color:#9aa6b8;cursor:not-allowed}
+.msum:after{content:"▾";float:right;color:var(--mut)}
+.mlist{position:absolute;z-index:30;left:0;right:0;top:100%;margin-top:4px;
+  background:#fff;border:1px solid var(--brand);border-radius:9px;
+  box-shadow:0 8px 22px rgba(16,32,56,.16);padding:8px 10px;max-height:290px;
+  overflow:auto}
+.mtools{display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px;
+  position:sticky;top:-8px;background:#fff}
+.mlist label{display:flex;align-items:center;gap:7px;font-weight:400;color:var(--ink);
+  font-size:13.5px;padding:3px 2px;margin:0;cursor:pointer;border-radius:6px}
+.mlist label:hover{background:var(--brand2)}
+.mlist input{width:16px;height:16px}
+.wrow{display:flex;align-items:center;gap:8px;padding:6px 4px;
+  border-bottom:1px solid var(--line)}
+.wrow:hover{background:#f7fafe}
+.wrow .bnbtn{flex:none;border:1px solid var(--line);background:#fff;color:var(--mut);
+  border-radius:6px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;
+  white-space:nowrap;min-width:62px}
+.wrow .bnbtn:hover{border-color:var(--brand);color:var(--brand)}
+.wrow .bnbtn.on{border-color:#c9a227;color:#8a6d0b;background:#fdf7e3}
+.wrow .wname{font-size:13.5px;white-space:nowrap}
+.wthumb{flex:none;height:24px;max-width:60px;object-fit:contain;
+  border:1px solid var(--line);border-radius:4px}
+#wardbanners{border-top:1px solid var(--line)}
+.mlist label{border-bottom:1px solid #eef2f7}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;padding:7px 0}
+.chk input{width:17px;height:17px}
+.files a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;margin-bottom:8px;text-decoration:none;
+  color:var(--ink);background:#fff}
+.files a:hover{border-color:var(--brand);background:var(--brand2)}
+.files small{color:var(--mut)}
+.err{background:#fdecec;border:1px solid #f4bcbc;color:#96201f;padding:10px 13px;
+  border-radius:8px;font-size:14px;margin-bottom:12px}
+.okbox{background:#e8f7f0;border:1px solid #a9dfc9;color:#0d6b4d;padding:10px 13px;
+  border-radius:8px;font-size:14px}
+.notebox{background:#fff8e8;border:1px solid #f0dcae;color:#7a5410;padding:10px 13px;
+  border-radius:8px;font-size:13.5px}
+.rowflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hide{display:none}
+.k{font-size:12.5px;color:var(--mut)}
+iframe.pv{width:100%;height:560px;border:1px solid var(--line);border-radius:9px;
+  background:#fff}
+footer{max-width:1120px;margin:0 auto 40px;padding:0 16px;font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Rajasthan Voter Slip — Sample Creation</h1>
+    <div class="sub" id="subtitle">राजस्थान वोटर स्लिप — नमूना निर्माण</div>
+  </div>
+  <span class="sp"></span>
+  <nav class="tabs">
+    <a class="tab on" href="/">नमूना स्लिप</a>
+    <a class="tab" href="/admin">ऑर्डर शीट</a>
+  </nav>
+  <span class="pill" id="modepill">Sample Mode</span>
+</header>
+
+<main>
+<div id="boot-err"></div>
+
+<div class="notebox" style="margin-bottom:16px">
+  <b>यह नमूना (Sample / Demo) वेबसाइट है</b> — असली चुनाव का काम इससे नहीं होता।
+  हर वार्ड के शुरू के <b><span class="mx">24</span> मतदाताओं</b> का नमूना पहले से
+  साथ रखा है, इसलिए कोई फ़ाइल अपलोड नहीं करनी पड़ती।
+  यहाँ कोई भुगतान (payment) या QR कोड नहीं है।
+</div>
+
+<!-- 1 ------------------------------------------------------------------ -->
+<div class="card">
+  <h2><span class="num">1</span> क्षेत्र चुनें
+    <span style="flex:1"></span>
+    <button class="btn wa hide" id="orderbtn" type="button"
+            style="padding:8px 16px;font-size:14px">📲 ऑर्डर करें</button></h2>
+  <div class="grid g3">
+    <div><label>जिला</label><select id="d"></select></div>
+    <div><label>नगर निगम / परिषद / पालिका</label><select id="b" disabled></select></div>
+    <div><label>वार्ड <span class="k" id="wcount"></span></label>
+      <div class="mbox" id="ubox">
+        <button type="button" class="msum" id="usum" disabled>— वार्ड चुनें —</button>
+        <div class="mlist hide" id="ulist"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hint" id="areainfo"></div>
+</div>
+
+<!-- 2 ------------------------------------------------------------------ -->
+<div class="card hide" id="c-opt">
+  <h2><span class="num">2</span> वैकल्पिक जानकारी
+    <span class="badge">खाली छोड़ेंगे तो स्लिप पर भी खाली रहेगा</span></h2>
+  <div class="grid g3">
+    <div><label>निकाय का नाम (स्लिप के ऊपर)</label>
+      <input type="text" id="hdr" placeholder="जैसे — अजमेर नगर निगम"></div>
+    <div><label>वार्ड नं.</label><input type="text" id="ward" placeholder="जैसे — 7"></div>
+    <div><label>प्रत्याशी का नाम</label>
+      <input type="text" id="cand" placeholder="खाली छोड़ सकते हैं"></div>
+    <div><label>चुनाव चिन्ह / लोगो</label>
+      <div class="rowflex" style="gap:8px;flex-wrap:nowrap">
+        <img id="symimg" class="hide" style="width:38px;height:38px;flex:none;
+             object-fit:contain;border:1px solid var(--line);border-radius:6px;padding:2px">
+        <select id="symsel" style="flex:1"></select>
+      </div>
+      <div class="rowflex" style="margin-top:6px">
+        <button class="btn ghost sm" id="sympick" type="button">🔍 चित्र देखकर चुनें</button>
+        <button class="btn ghost sm hide" id="symclear" type="button">✖ हटाएँ</button>
+      </div>
+      <div class="rowflex" style="margin-top:6px">
+        <input type="file" id="lfile" accept="image/*" style="font-size:12.5px">
+      </div>
+      <div class="hint" id="symhint">अपना लोगो चाहिए तो ऊपर से तस्वीर चुन लीजिए।</div>
+    </div>
+    <div><label>EVM पर क्रम संख्या</label>
+      <input type="text" id="evm" placeholder="खाली छोड़ सकते हैं"></div>
+    <div><label>मतदान दिनांक / दिन</label>
+      <div class="rowflex">
+        <input type="text" id="pd" placeholder="09.09.2026" style="flex:1">
+        <input type="text" id="pday" placeholder="बुधवार" style="flex:1">
+      </div></div>
+  </div>
+
+  <div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px">
+    <label style="margin:0" id="bantitle">विज्ञापन / बैनर की तस्वीर</label>
+    <div id="sizecard" class="sizecard hide">
+      <div class="szhead"><span id="sztitle">बैनर का सही नाप</span>
+        <b id="szmm"></b></div>
+      <div class="szrow">
+        <span id="szcm"></span><span id="szin"></span><span id="szpx"></span>
+        <button type="button" class="btn ghost sm" id="szcopy">📋 नाप कॉपी करें</button>
+      </div>
+      <div class="szwhy">इसी नाप की तस्वीर बनवाइए — तब बैनर बिना खिंचाव,
+        बिना कटे, पूरी जगह में बैठेगा।</div>
+    </div>
+    <div class="rowflex" style="margin-top:8px">
+      <input type="file" id="bfile" accept="image/*">
+      <img id="bprev" class="hide" style="height:52px;border:1px solid var(--line);border-radius:6px">
+      <button class="btn ghost sm hide" id="banclear" type="button">✖ बैनर हटाएँ</button>
+    </div>
+    <div class="hint" id="banhint">बैनर सिर्फ़ विज्ञापन वाले डिज़ाइन (AT-9, AT-8,
+      AL-8, AR-8) में छपता है — डिज़ाइन नीचे चुनिए। यह <b>साझा</b> बैनर है —
+      जिस वार्ड का अपना बैनर नहीं दिया, उस पर यही लगेगा।</div>
+
+    <div id="wbbox" class="hide" style="margin-top:14px;border-top:1px dashed var(--line);
+         padding-top:12px">
+      <label>वार्ड-वार बैनर <span class="k" id="wbcount"></span></label>
+      <div id="wardbanners" style="max-height:240px;overflow:auto;margin-top:6px;
+           display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+           gap:0 18px"></div>
+      <div class="hint" id="wbhint"></div>
+      <input type="file" id="wbfile" accept="image/*" class="hide">
+    </div>
+  </div>
+</div>
+
+<!-- 3 ------------------------------------------------------------------ -->
+<div class="card hide" id="c-tpl">
+  <h2><span class="num">3</span> स्लिप का प्रकार (सभी 8 डिज़ाइन)</h2>
+  <div class="tpl" id="tpl"></div>
+  <div class="hint" id="tplhint"></div>
+</div>
+
+<!-- 4 ------------------------------------------------------------------ -->
+<div class="card hide" id="c-go">
+  <h2><span class="num">4</span> नमूना बनाएँ</h2>
+  <div class="grid g2" id="lists"></div>
+  <div style="margin-top:16px" class="rowflex">
+    <button class="btn" id="go">नमूना स्लिप बनाएँ</button>
+    <button class="btn ghost" id="goall" type="button">सभी 8 डिज़ाइन बनाकर देखें</button>
+    <span class="k" id="gohint"></span>
+  </div>
+</div>
+
+<!-- 5 ------------------------------------------------------------------ -->
+<div class="card hide" id="c-out">
+  <h2><span class="num">5</span> झलक (Preview) और प्रिंट / PDF</h2>
+  <div id="outmsg"></div>
+  <div class="files" id="files" style="margin:12px 0"></div>
+  <div class="rowflex" style="margin-bottom:10px">
+    <button class="btn sm" id="printbtn" type="button">🖨 प्रिंट करें</button>
+    <a class="btn ghost sm" id="dlbtn" href="#" download style="text-decoration:none">⬇ PDF डाउनलोड</a>
+    <span class="k" id="blankmsg"></span>
+  </div>
+  <iframe class="pv" id="pv" title="preview"></iframe>
+  <div class="hint">झलक ख़ाली दिखे तो आपका ब्राउज़र PDF अंदर नहीं दिखाता —
+    <a href="#" id="openpv">नए टैब में खोलें</a> या ऊपर से डाउनलोड कर लें।</div>
+</div>
+</main>
+
+<footer><span id="footinfo"></span></footer>
+
+<!-- ऑर्डर का पर्दा -->
+<div class="modal" id="ordmodal">
+  <div class="sheet" style="max-width:620px">
+    <div class="top"><b>ऑर्डर करें</b><span style="flex:1"></span>
+      <button class="btn ghost sm" id="ordclose" type="button">बंद</button></div>
+    <div class="body">
+      <div id="orderr"></div>
+      <div class="sum" id="ordsum"></div>
+      <div class="slabbox" id="slabbox"></div>
+      <div class="pick on" id="pk-sel">
+        <span class="amt" id="amt-sel"></span><b id="ttl-sel"></b>
+        <span class="k" id="ln-sel"></span></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div><label>आपका नाम *</label>
+          <input type="text" id="oname" placeholder="जैसे — रमेश कुमार शर्मा"></div>
+        <div><label>मोबाइल नंबर *</label>
+          <input type="text" id="ophone" inputmode="numeric"
+                 placeholder="10 अंक"></div>
+      </div>
+      <div style="margin-top:12px"><label>कुछ कहना हो तो</label>
+        <input type="text" id="onote" placeholder="वैकल्पिक — जैसे: कल तक चाहिए"></div>
+
+      <div class="rowflex" style="margin-top:16px">
+        <button class="btn wa" id="ordsend" type="button">📲 WhatsApp पर भेजें</button>
+        <span class="k" id="ordhint"></span>
+      </div>
+      <div class="hint" style="margin-top:8px">भेजते ही आपके फ़ोन में WhatsApp खुलेगा
+        और पूरा संदेश लिखा-लिखाया मिलेगा — बस <b>Send</b> दबाइए।
+        यहाँ कोई ऑनलाइन पेमेंट नहीं होता।</div>
+    </div>
+  </div>
+</div>
+
+<!-- ऑर्डर हो गया -->
+<div class="modal" id="donemodal">
+  <div class="sheet" style="max-width:560px">
+    <div class="top"><b>ऑर्डर दर्ज हो गया</b><span style="flex:1"></span>
+      <button class="btn ghost sm" id="doneclose" type="button">बंद</button></div>
+    <div class="body">
+      <div class="okbox" id="donemsg"></div>
+      <div class="rowflex" style="margin-top:14px">
+        <a class="btn wa" id="waopen" href="#" target="_blank"
+           style="text-decoration:none">📲 WhatsApp खोलिए</a>
+        <button class="btn ghost sm" id="copytext" type="button">📋 संदेश कॉपी करें</button>
+      </div>
+      <div class="hint" style="margin-top:10px">WhatsApp अपने-आप न खुले तो ऊपर वाला
+        बटन दबाइए, या संदेश कॉपी करके भेज दीजिए।</div>
+      <pre id="watext" style="white-space:pre-wrap;font:inherit;font-size:13px;
+           background:#f6f8fb;border:1px solid var(--line);border-radius:8px;
+           padding:10px 12px;margin-top:12px"></pre>
+    </div>
+  </div>
+</div>
+
+<!-- चिन्ह चुनने का पर्दा -->
+<div class="modal" id="symmodal">
+  <div class="sheet">
+    <div class="top"><b>चुनाव चिन्ह चुनें</b><span style="flex:1"></span>
+      <input type="text" id="symq" placeholder="खोजें…" style="width:200px">
+      <button class="btn ghost sm" id="symclose" type="button">बंद</button></div>
+    <div class="body"><div class="symgrid" id="symgrid"></div></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const S={boot:null,token:'',tpl:'P-12',sym:null,symfile:'',banner:'',files:[],syms:[],pick:null};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const nf=n=>Number(n||0).toLocaleString('en-IN');
+
+async function j(u,o){const r=await fetch(u,o);let d;try{d=await r.json()}catch(e){throw new Error('सर्वर से जवाब नहीं आया')}
+  if(!r.ok||d.error)throw new Error(d.error||('गड़बड़ी '+r.status));return d}
+function err(m){const e=$('#boot-err');e.innerHTML='<div class="err">'+esc(m)+'</div>';
+  e.scrollIntoView({behavior:'smooth',block:'center'})}
+function clearErr(){$('#boot-err').innerHTML=''}
+
+// ---------------------------------------------------------------- boot
+(async function(){
+  try{
+    const b=await j('/api/boot'); S.boot=b;
+    document.title=b.title; $('#subtitle').textContent=b.title_hi;
+    $('#modepill').textContent='Sample Mode · हर वार्ड की पहली '+b.max_rows+' पंक्तियाँ';
+    $$('.mx').forEach(e=>e.textContent=b.max_rows);
+    drawTpl(b.templates);
+    $('#lists').innerHTML=b.lists.map(l=>
+      '<label class="chk"><input type="checkbox" value="'+l.id+'" checked> '+
+      esc(l.label)+'</label>').join('');
+    const d=b.data||{};
+    $('#footinfo').innerHTML='फ़ॉन्ट: <b>'+esc(b.font)+'</b> &nbsp;·&nbsp; चुनाव चिन्ह: '+
+      b.symbols+' &nbsp;·&nbsp; साथ रखा डेटा: <b>'+nf(d.wards||0)+'</b> वार्ड · '+
+      nf(d.bodies||0)+' निकाय · '+nf(d.districts||0)+' जिले (encrypted)'+
+      ' &nbsp;·&nbsp; भुगतान / QR: नहीं'+
+      (b.version?(' &nbsp;·&nbsp; संस्करण <b>'+esc(b.version)+'</b>'):'');
+    if(!b.font_ok)err('हिंदी फ़ॉन्ट नहीं मिला — '+b.font);
+    if(b.data_error)err(b.data_error);
+    try{S.syms=await j('/api/symbols');fillSymSel()}catch(e){}
+    await loadDistricts();
+  }catch(e){err('ऐप शुरू नहीं हो पाया: '+e.message)}
+})();
+
+// ---------------------------------------------------------------- क्षेत्र
+function fill(sel,rows,ph,val,txt){
+  const e=$(sel);
+  e.innerHTML='<option value="">'+ph+'</option>'+rows.map(r=>
+    '<option value="'+esc(val(r))+'">'+esc(txt(r))+'</option>').join('');
+  e.disabled=!rows.length;
+}
+async function loadDistricts(){
+  const ds=await j('/api/districts');
+  fill('#d',ds,'— जिला चुनें —',r=>r.code,r=>(r.name_hi||r.name)+'  ('+r.bodies+')');
+}
+$('#d').onchange=async()=>{
+  reset();WARDS=[];SELW=new Set();setWardBox([]);
+  if(!$('#d').value){$('#b').innerHTML='';$('#b').disabled=true;return}
+  try{
+    const bs=await j('/api/bodies?d='+encodeURIComponent($('#d').value));
+    fill('#b',bs,'— निकाय चुनें —',r=>r.code,
+         r=>(r.name_hi||r.name)+'  ·  '+r.wards+' वार्ड');
+  }catch(e){err(e.message)}
+};
+$('#b').onchange=async()=>{
+  reset();WARDS=[];SELW=new Set();
+  if(!$('#b').value){setWardBox([]);return}
+  try{
+    WARDS=await j('/api/wards?d='+encodeURIComponent($('#d').value)+
+                  '&b='+encodeURIComponent($('#b').value));
+    setWardBox(WARDS);
+  }catch(e){err(e.message)}
+};
+let WARDS=[],SELW=new Set();
+function setWardBox(ws){
+  $('#wcount').textContent=ws.length?('('+ws.length+' वार्ड)'):'';
+  $('#usum').disabled=!ws.length;
+  $('#ulist').classList.add('hide');
+  if(!ws.length){$('#usum').textContent='— वार्ड चुनें —';$('#ulist').innerHTML='';return}
+  $('#ulist').innerHTML='<div class="mtools"><span class="k">'+
+    '<a href="#" id="uall">सब चुनें</a> · <a href="#" id="unone">कोई नहीं</a></span>'+
+    '<button type="button" class="btn sm" id="udone">हो गया</button></div>'+
+    ws.map(w=>'<label><input type="checkbox" value="'+esc(w.code)+'"> वार्ड '+
+      esc(w.ward_no||w.code)+' <span class="k">· '+
+      Number(w.voters||0).toLocaleString('en-IN')+' मतदाता</span></label>').join('');
+  $$('#ulist input').forEach(e=>e.onchange=()=>{
+    e.checked?SELW.add(e.value):SELW.delete(e.value);sumWards()});
+  $('#uall').onclick=e=>{e.preventDefault();
+    $$('#ulist input').forEach(x=>{x.checked=true;SELW.add(x.value)});sumWards()};
+  $('#unone').onclick=e=>{e.preventDefault();
+    $$('#ulist input').forEach(x=>{x.checked=false});SELW.clear();sumWards()};
+  $('#udone').onclick=()=>{$('#ulist').classList.add('hide');pickWards()};
+  sumWards();
+}
+$('#usum').onclick=()=>{
+  const l=$('#ulist'),was=l.classList.contains('hide');
+  l.classList.toggle('hide');
+  if(!was)pickWards();                       // बंद करते ही लागू
+};
+document.addEventListener('click',e=>{
+  if(!$('#ubox').contains(e.target)&&!$('#ulist').classList.contains('hide')){
+    $('#ulist').classList.add('hide');pickWards();}
+});
+function sumWards(){
+  const n=SELW.size;
+  const v=WARDS.filter(w=>SELW.has(String(w.code)))
+               .reduce((a,w)=>a+(w.voters||0),0);
+  $('#usum').textContent=n?(n===WARDS.length?('सभी '+n+' वार्ड · '+
+      v.toLocaleString('en-IN')+' मतदाता'):(n+' वार्ड चुने · '+
+      v.toLocaleString('en-IN')+' मतदाता')):'— वार्ड चुनें —';
+}
+let PICKING=false;
+async function pickWards(){
+  const codes=WARDS.map(w=>String(w.code)).filter(c=>SELW.has(c));
+  if(!codes.length){reset();return}
+  if(PICKING||codes.join()===(S.pick&&S.pick._key))return;
+  PICKING=true;
+  $('#areainfo').textContent='नमूना डेटा खोला जा रहा है…';
+  try{
+    const p=await j('/api/pick',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({dcode:$('#d').value,bcode:$('#b').value,
+                           ucode:codes[0],ucodes:codes})});
+    p._key=codes.join();S.token=p.token;S.pick=p;QT=p.quote;SLABS=p.slabs;clearErr();
+    $('#areainfo').innerHTML='<b>'+esc(p.body)+'</b> · '+
+      (p.quote.wards>1?(p.quote.wards+' वार्ड · '+esc(p.quote.ward_label)):
+                       ('वार्ड '+esc(p.ward)))+
+      ' &nbsp;·&nbsp; कुल <b>'+Number(p.quote.voters).toLocaleString('en-IN')+
+      '</b> मतदाता &nbsp;·&nbsp; राशि <b>₹'+esc(p.quote.rs)+'</b>'+
+      '<br>'+p.note+(p.booth?('<br>मतदान केन्द्र: '+esc(p.booth)):'');
+    $('#hdr').value=p.body||''; $('#ward').value=p.ward||'';
+    if(p.poll_date&&!$('#pd').value){$('#pd').value=p.poll_date;$('#pday').value=p.poll_day||''}
+    drawWardBanners();
+    ['#c-opt','#c-tpl','#c-go'].forEach(x=>$(x).classList.remove('hide'));
+    $('#orderbtn').classList.toggle('hide', !(S.boot&&S.boot.order_on));
+  }catch(e){$('#areainfo').textContent='';err(e.message)}
+  finally{PICKING=false}
+}
+
+function reset(){S.token='';S.pick=null;$('#areainfo').textContent='';
+  $('#c-out').classList.add('hide');$('#orderbtn').classList.add('hide');
+  $('#wbbox').classList.add('hide');
+  ['#c-opt','#c-tpl','#c-go'].forEach(x=>$(x).classList.add('hide'))}
+
+// ---------------------------------------------------------------- टेम्पलेट
+function drawTpl(ts){
+  $('#tpl').innerHTML=ts.map(t=>{
+    const art=t.art?(t.art.indexOf('banner')===0?'विज्ञापन':'चुनाव चिन्ह'):'सादा';
+    return '<button type="button" data-id="'+t.id+'"'+(t.id===S.tpl?' class="on"':'')+'>'+
+      '<b>'+esc(t.id)+'</b><span>'+esc(t.label.replace(/^[^—]*—\s*/,''))+'</span>'+
+      '<span class="k" style="display:block;margin-top:3px">'+t.per+' स्लिप/पेज · '+
+      t.cols+'×'+t.rows+(t.land?' · चौड़ा पेज':'')+' · '+art+'</span>'+
+      minia(t)+'</button>'}).join('');
+  $$('#tpl button').forEach(b=>b.onclick=()=>{S.tpl=b.dataset.id;
+    $$('#tpl button').forEach(x=>x.classList.toggle('on',x===b));tplChanged()});
+  tplChanged();
+}
+function minia(t){
+  const W=t.land?54:38,H=t.land?38:54,cw=W/t.cols,ch=H/t.rows;let r='';
+  for(let i=0;i<t.cols*t.rows;i++){const x=(i%t.cols)*cw,y=Math.floor(i/t.cols)*ch;
+    r+='<rect x="'+(x+.6)+'" y="'+(y+.6)+'" width="'+(cw-1.2)+'" height="'+(ch-1.2)+
+       '" fill="#fff" stroke="#9fb2cc" stroke-width=".5"/>';
+    if(t.art==='banner')r+='<rect x="'+(x+1.4)+'" y="'+(y+1.4)+'" width="'+(cw-2.8)+'" height="'+(ch*.42)+'" fill="#dfe8f6"/>';
+    if(t.art==='banner-left')r+='<rect x="'+(x+1.4)+'" y="'+(y+1.4)+'" width="'+(cw*.46)+'" height="'+(ch-2.8)+'" fill="#dfe8f6"/>';
+    if(t.art==='banner-right')r+='<rect x="'+(x+cw*.54)+'" y="'+(y+1.4)+'" width="'+(cw*.44)+'" height="'+(ch-2.8)+'" fill="#dfe8f6"/>';
+    if(t.art==='symbol-left')r+='<rect x="'+(x+1.4)+'" y="'+(y+ch*.25)+'" width="'+(cw*.3)+'" height="'+(ch*.5)+'" fill="#dfe8f6"/>';
+    if(t.art==='symbol-right')r+='<rect x="'+(x+cw*.68)+'" y="'+(y+ch*.25)+'" width="'+(cw*.3)+'" height="'+(ch*.5)+'" fill="#dfe8f6"/>';
+  }
+  return '<svg class="mini" viewBox="0 0 '+W+' '+H+'">'+r+'</svg>';
+}
+function tpl(){return (S.boot&&S.boot.templates.find(t=>t.id===S.tpl))||{}}
+function tplChanged(){
+  const t=tpl(), d=t.design;
+  $('#tplhint').textContent=t.label||'';
+  // नाप का बक्सा — बैनर वाले और चिन्ह वाले, दोनों डिज़ाइन में
+  if(d&&(t.needs_banner||t.needs_symbol)){
+    $('#sizecard').classList.remove('hide');
+    $('#sztitle').textContent=t.needs_banner?'बैनर का सही नाप':'चिन्ह / लोगो का सही नाप';
+    $('#szmm').textContent=d.mm;
+    $('#szcm').textContent=d.cm;
+    $('#szin').textContent=d.inch;
+    $('#szpx').textContent=d.px300;
+    SZTEXT=d.mm+'   ('+d.px300+')';
+  }else{$('#sizecard').classList.add('hide');SZTEXT=''}
+
+  if(t.needs_banner&&d){
+    $('#banhint').innerHTML='तस्वीर न दें तो यह जगह <b>खाली</b> छपेगी — '+
+      'कोई नक़ली विज्ञापन नहीं आएगा। यह <b>साझा</b> बैनर है; नीचे किसी वार्ड का '+
+      'अपना बैनर लगा दें तो उस वार्ड पर वही छपेगा।';
+    $('#bantitle').textContent=t.art==='banner'?'विज्ञापन (ऊपर की पट्टी)':
+      (t.art==='banner-left'?'विज्ञापन (बायीं ओर)':'विज्ञापन (दायीं ओर)');
+  }else{
+    $('#bantitle').textContent='विज्ञापन / बैनर की तस्वीर';
+    $('#banhint').textContent='चुने हुए डिज़ाइन ('+(t.id||'')+') में बैनर नहीं छपता — '+
+      'बैनर वाले डिज़ाइन: AT-9, AT-8, AL-8, AR-8.';
+  }
+  $('#gohint').textContent=t.needs_symbol?'इस डिज़ाइन में चुनाव चिन्ह स्लिप पर बड़ा छपता है।':
+    (t.needs_banner?'इस डिज़ाइन में विज्ञापन/बैनर की जगह बनी रहती है।':
+        'सादा डिज़ाइन — इसमें प्रत्याशी/चिन्ह/EVM नहीं छपते।');
+}
+let SZTEXT='';
+$('#szcopy').onclick=async()=>{
+  if(!SZTEXT)return;
+  try{await navigator.clipboard.writeText(SZTEXT);
+    $('#szcopy').textContent='✔ कॉपी हो गया';
+    setTimeout(()=>{$('#szcopy').textContent='📋 नाप कॉपी करें'},1400)}
+  catch(e){}
+};
+
+// ---------------------------------------------------------------- तस्वीरें
+async function up(file,kind){
+  const fd=new FormData();fd.append('f',file);fd.append('kind',kind);
+  return j('/api/image',{method:'POST',body:fd});
+}
+$('#bfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const r=await up(f,'banner');S.banner=r.file;
+    $('#bprev').src=r.url;$('#bprev').classList.remove('hide');
+    $('#banclear').classList.remove('hide');}
+  catch(x){err(x.message)}};
+$('#banclear').onclick=()=>{S.banner='';$('#bfile').value='';
+  $('#bprev').classList.add('hide');$('#banclear').classList.add('hide')};
+$('#lfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const r=await up(f,'logo');setSym('',r.file,r.url,'अपना लोगो')}
+  catch(x){err(x.message)}};
+$('#symclear').onclick=()=>{setSym('','','','')};
+
+// ---------------------------------------------------------------- चिन्ह
+// एक ही जगह से चिन्ह तय होता है — drop-down, चित्र वाला पर्दा, या अपना लोगो
+function setSym(name,file,url,label){
+  S.sym=name||'';S.symfile=file||'';
+  const has=!!file;
+  if(has){$('#symimg').src=url;$('#symimg').classList.remove('hide')}
+  else{$('#symimg').classList.add('hide');$('#symimg').removeAttribute('src')}
+  $('#symclear').classList.toggle('hide',!has);
+  if(label==='अपना लोगो'){
+    $('#symsel').value='__own__';
+    $('#symhint').textContent='अपना लोगो लगा है। हटाना हो तो ✖ दबाइए।';
+  }else{
+    $('#lfile').value='';
+    $('#symsel').value=file||'';
+    $('#symhint').textContent=has?('चुना हुआ चिन्ह: '+name):
+      'अपना लोगो चाहिए तो नीचे से तस्वीर चुन लीजिए।';
+  }
+}
+function fillSymSel(){
+  const g={};S.syms.forEach(s=>{(g[s.group||'अन्य']=g[s.group||'अन्य']||[]).push(s)});
+  $('#symsel').innerHTML='<option value="">— चिन्ह चुनें… (वैकल्पिक) —</option>'+
+    Object.keys(g).map(k=>'<optgroup label="'+esc(k)+'">'+g[k].map(s=>
+      '<option value="'+esc(s.file)+'">'+esc(s.name)+(s.party?(' — '+esc(s.party)):'')+
+      '</option>').join('')+'</optgroup>').join('')+
+    '<option value="__own__" disabled>अपना लोगो (नीचे से तस्वीर चुनें)</option>';
+}
+$('#symsel').onchange=e=>{
+  const f=e.target.value;
+  if(!f||f==='__own__')return setSym('','','','');
+  const s=S.syms.find(x=>x.file===f);
+  setSym(s?s.name:'',f,'/symbols/'+encodeURIComponent(f),'');
+};
+$('#sympick').onclick=async()=>{
+  if(!S.syms.length){try{S.syms=await j('/api/symbols');fillSymSel()}
+    catch(e){return err(e.message)}}
+  drawSyms('');$('#symmodal').classList.add('on');$('#symq').value='';$('#symq').focus()};
+$('#symclose').onclick=()=>$('#symmodal').classList.remove('on');
+$('#symmodal').onclick=e=>{if(e.target.id==='symmodal')$('#symmodal').classList.remove('on')};
+$('#symq').oninput=e=>drawSyms(e.target.value.trim());
+function drawSyms(q){
+  const list=S.syms.filter(s=>!q||(s.name+' '+(s.party||'')).indexOf(q)>=0);
+  const g={};list.forEach(s=>{(g[s.group||'अन्य']=g[s.group||'अन्य']||[]).push(s)});
+  $('#symgrid').innerHTML=Object.keys(g).map(k=>
+    '<div class="sechead">'+esc(k)+'</div>'+g[k].map(s=>
+      '<button type="button" data-f="'+esc(s.file)+'" data-n="'+esc(s.name)+'">'+
+      '<img src="/symbols/'+encodeURIComponent(s.file)+'" alt=""><span>'+esc(s.name)+
+      '</span></button>').join('')).join('');
+  $$('#symgrid button').forEach(b=>b.onclick=()=>{
+    setSym(b.dataset.n, b.dataset.f, '/symbols/'+encodeURIComponent(b.dataset.f), '');
+    $('#symmodal').classList.remove('on')});
+}
+
+// ---------------------------------------------------------------- बनाओ
+function payload(t){
+  return {token:S.token,template:t||S.tpl,
+    body_name:$('#hdr').value.trim(),ward:$('#ward').value.trim(),
+    cand_name:$('#cand').value.trim(),evm:$('#evm').value.trim(),
+    poll_date:$('#pd').value.trim(),poll_day:$('#pday').value.trim(),
+    symbol_name:S.sym||'',symbol_file:S.symfile||'',banner_file:S.banner||'',
+    lists:$$('#lists input:checked').map(i=>i.value)};
+}
+async function gen(list){
+  if(!S.token)return err('पहले जिला / निकाय / वार्ड चुनिए।');
+  const btns=[$('#go'),$('#goall')];btns.forEach(b=>b.disabled=true);
+  const oh=$('#gohint').textContent; $('#gohint').textContent='बन रहा है…';
+  try{
+    let all=[],sum=null;
+    for(const t of list){
+      const r=await j('/api/generate',{method:'POST',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(t))});
+      r.files.forEach(f=>f.tpl=t);all=all.concat(r.files);sum=r.summary;
+      $('#gohint').textContent=t+' तैयार…';
+    }
+    clearErr();show(all,sum,list);
+  }catch(e){err(e.message)}
+  finally{btns.forEach(b=>b.disabled=false);$('#gohint').textContent=oh}
+}
+$('#go').onclick=()=>gen([S.tpl]);
+$('#goall').onclick=()=>gen(S.boot.templates.map(t=>t.id));
+
+function show(files,sum,list){
+  S.files=files;
+  $('#c-out').classList.remove('hide');
+  $('#outmsg').innerHTML='<div class="okbox">तैयार — <b>'+files.length+'</b> PDF · '+
+    sum.voters+' मतदाता · '+(list.length>1?('सभी '+list.length+' डिज़ाइन'):
+    ('डिज़ाइन '+sum.template+' · '+sum.per_page+' स्लिप/पेज · '+sum.pages+' पेज'))+'</div>';
+  $('#files').innerHTML=files.map((f,i)=>
+    '<a href="#" data-i="'+i+'"><span>'+(f.tpl&&list.length>1?('<b>'+esc(f.tpl)+'</b> — '):'')+
+    esc(f.label)+'</span><small>'+kb(f.size)+' · देखें</small></a>').join('');
+  $$('#files a').forEach(a=>a.onclick=e=>{e.preventDefault();pick(+a.dataset.i)});
+  const plain=list.length===1&&!(tpl().art);
+  let bm=sum.blank.length?('खाली रखा गया: '+sum.blank.join(', ')):
+    (plain?'सादा डिज़ाइन — इसमें प्रत्याशी / चिन्ह / EVM / बैनर छपते ही नहीं।':
+           'इस डिज़ाइन के सभी वैकल्पिक खाने भरे गए।');
+  if(sum.ignored&&sum.ignored.length)
+    bm+='   ·   सादा डिज़ाइन है — '+sum.ignored.join(', ')+' इसमें छपते ही नहीं।';
+  $('#blankmsg').textContent=bm;
+  pick(0);
+  $('#c-out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pick(i){
+  const f=S.files[i];if(!f)return;
+  $('#pv').src=f.url+'#view=FitH';
+  $('#dlbtn').href=f.url+'?dl=1';
+  $('#openpv').href=f.url;$('#openpv').target='_blank';
+  $$('#files a').forEach((a,k)=>a.style.borderColor=(k===i?'var(--brand)':'var(--line)'));
+}
+$('#printbtn').onclick=()=>{const w=$('#pv').contentWindow;
+  try{w.focus();w.print()}catch(e){window.open($('#pv').src,'_blank')}};
+
+// ---------------------------------------------------------------- ऑर्डर
+let QT=null, SLABS=[], WB={}, WBFOR='';
+$('#ordclose').onclick=()=>$('#ordmodal').classList.remove('on');
+$('#doneclose').onclick=()=>$('#donemodal').classList.remove('on');
+$('#ordmodal').onclick=e=>{if(e.target.id==='ordmodal')$('#ordmodal').classList.remove('on')};
+$('#ophone').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)};
+
+// ------- वार्ड-वार बैनर (पड़ाव 2) -------
+function drawWardBanners(){
+  const ws=(S.pick&&S.pick.wards)||[];
+  Object.keys(WB).forEach(c=>{if(!ws.some(w=>String(w.code)===c))delete WB[c]});
+  $('#wbbox').classList.toggle('hide',ws.length<1);
+  $('#wardbanners').innerHTML=ws.map(w=>{
+    const c=esc(w.code);
+    return '<div class="wrow" data-c="'+c+'">'+
+      '<button type="button" class="bnbtn" data-c="'+c+'">बैनर</button>'+
+      '<img class="wthumb hide" data-c="'+c+'">'+
+      '<span class="wname">वार्ड '+esc(w.ward_no||w.code)+
+      ' <span class="k">· '+Number(w.voters||0).toLocaleString('en-IN')+
+      '</span></span></div>'}).join('');
+  $$('#wardbanners .bnbtn').forEach(e=>e.onclick=ev=>{
+    ev.preventDefault();
+    const c=ev.target.dataset.c;
+    if(WB[c]){delete WB[c];paintWB();return}
+    WBFOR=c;$('#wbfile').click()});
+  paintWB();
+}
+function paintWB(){
+  $$('#wardbanners .wthumb').forEach(im=>{
+    const f=WB[im.dataset.c];
+    if(f){im.src='/uploads/'+encodeURIComponent(f);im.classList.remove('hide')}
+    else{im.classList.add('hide');im.removeAttribute('src')}});
+  $$('#wardbanners .bnbtn').forEach(b=>{
+    const f=WB[b.dataset.c];
+    b.textContent=f?'✖ हटाएँ':'बैनर';b.classList.toggle('on',!!f)});
+  const n=Object.keys(WB).length;
+  $('#wbcount').textContent=n?('— '+n+' वार्ड के अपने बैनर लगे'):'';
+  $('#wbhint').innerHTML=n?
+    ('<b>'+n+' वार्ड</b> के अपने बैनर लगे हैं। बाक़ी वार्डों पर ऊपर वाला साझा बैनर लगेगा।'):
+    'हर वार्ड का अपना बैनर लगाना हो तो उसके सामने "बैनर" दबाकर तस्वीर चुनिए। '+
+    'जिनका अपना न हो उन पर ऊपर वाला साझा बैनर लगेगा।';
+}
+$('#wbfile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f||!WBFOR)return;
+  try{const r=await up(f,'banner');WB[WBFOR]=r.file;paintWB()}
+  catch(x){err(x.message)}
+};
+
+// ------- ऑर्डर -------
+$('#orderbtn').onclick=async()=>{
+  if(!S.token)return err('पहले जिला / निकाय / वार्ड चुनिए।');
+  $('#orderr').innerHTML='';
+  let q;
+  try{q=await j('/api/quote?token='+encodeURIComponent(S.token));QT=q}
+  catch(e){return err(e.message)}
+  $('#slabbox').innerHTML='<b>दर — जितने ज़्यादा मतदाता, उतनी कम दर</b><div class="slab">'+
+    (q.slabs||[]).map(x=>'<span>'+esc(x.label)+' मतदाता<b>'+x.rate+' पैसे</b></span>').join('')+
+    '</div>';
+  $('#amt-sel').textContent='₹'+q.rs;
+  $('#ttl-sel').textContent=q.scope==='body'?('पूरा निकाय — सभी '+q.wards+' वार्ड'):
+    (q.wards>1?('चुने हुए '+q.wards+' वार्ड'):'एक वार्ड');
+  $('#ln-sel').textContent=(q.wards>1?('वार्ड '+q.ward_label+'  ·  '):'')+q.line;
+  const p=S.pick||{},t=tpl();
+  const nb=Object.keys(WB).length;
+  const bits=[['क्षेत्र',(p.district||'')+' · '+(p.body||'')],
+    ['डिज़ाइन',(t.id||'')+' — '+(t.per||'')+' स्लिप/पेज'],
+    ['प्रत्याशी',$('#cand').value.trim()],['चुनाव चिन्ह',S.sym||(S.symfile?'अपना लोगो':'')],
+    ['EVM क्रम सं.',$('#evm').value.trim()],
+    ['बैनर',(S.banner?'साझा':'')+(nb?((S.banner?' + ':'')+nb+' वार्ड के अपने'):'')],
+    ['मतदान',$('#pd').value.trim()]].filter(x=>x[1]);
+  $('#ordsum').innerHTML=bits.map(x=>x[0]+': <b>'+esc(x[1])+'</b>').join(' &nbsp;·&nbsp; ')+
+    '<div style="margin-top:6px">जो ऊपर भरा है वही ऑर्डर में जाएगा — बदलना हो तो पहले ऊपर बदल लीजिए।</div>';
+  $('#ordmodal').classList.add('on');$('#oname').focus();
+};
+
+$('#ordsend').onclick=async()=>{
+  const b=$('#ordsend');b.disabled=true;$('#ordhint').textContent='भेज रहा हूँ…';
+  try{
+    const d=await j('/api/order',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(Object.assign(payload(S.tpl),{
+        ward_banners:WB,
+        cust_name:$('#oname').value.trim(),
+        cust_phone:$('#ophone').value.trim(),note:$('#onote').value.trim()}))});
+    $('#ordmodal').classList.remove('on');
+    $('#donemsg').innerHTML='ऑर्डर नं. <b>'+esc(d.code)+'</b> &nbsp;·&nbsp; राशि <b>₹'+
+      esc(d.amount)+'</b><div style="margin-top:4px">अब WhatsApp खुलेगा — वहाँ '+
+      '<b>Send</b> दबाना बाक़ी है।</div>';
+    $('#waopen').href=d.wa; $('#watext').textContent=d.text;
+    $('#donemodal').classList.add('on');
+    window.open(d.wa,'_blank');
+  }catch(e){$('#orderr').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+  finally{b.disabled=false;$('#ordhint').textContent=''}
+};
+$('#copytext').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#watext').textContent);
+    $('#copytext').textContent='✔ कॉपी हो गया'}
+  catch(e){const r=document.createRange();r.selectNode($('#watext'));
+    getSelection().removeAllRanges();getSelection().addRange(r)}
+};
+</script>
+</body>
+</html>

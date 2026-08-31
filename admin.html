@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ऑर्डर शीट — Sample Voter Slip</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#16202e;--mut:#63718a;--line:#dde3ec;
+  --brand:#1f5fa8;--brand2:#e8f0fb;--ok:#12805c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 "Nirmala UI","Noto Sans Devanagari",system-ui,Segoe UI,sans-serif}
+header{background:#16324f;color:#fff;padding:12px 20px;display:flex;
+  align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{font-size:18px;margin:0}
+main{max-width:1280px;margin:18px auto 60px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:600}
+input[type=text],input[type=password],select{padding:9px 11px;border:1px solid var(--line);
+  border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:10px 18px;
+  font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.rowflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.tab{color:#fff;text-decoration:none;padding:6px 16px;border-radius:999px;
+  font-size:14px;font-weight:600;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.16)}
+.tab.on{background:#fff;color:#16324f;font-weight:700}
+.err{background:#fdecec;border:1px solid #f4bcbc;color:#96201f;padding:10px 13px;
+  border-radius:8px;margin-bottom:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+  min-width:120px}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:12.5px;color:var(--mut)}
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;
+  vertical-align:top}
+th{background:#f0f3f8;position:sticky;top:0;font-size:12.5px;white-space:nowrap}
+td.amt{text-align:right;font-weight:700;white-space:nowrap}
+td.nw{white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;
+  font-weight:700;background:var(--brand2);color:var(--brand)}
+.tag.paid{background:#e8f7f0;color:#0d6b4d}
+.tag.done{background:#e6f0e6;color:#2b6b2b}
+.tag.cancelled{background:#f2f2f2;color:#777}
+img.bn{height:34px;border:1px solid var(--line);border-radius:5px}
+.k{font-size:12px;color:var(--mut)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rajasthan Voter Slip</h1>
+  <span style="flex:1"></span>
+  <nav class="tabs">
+    <a class="tab" href="/">नमूना स्लिप</a>
+    <a class="tab on" href="/admin">ऑर्डर शीट</a>
+  </nav>
+  <span id="who" class="k" style="color:#cbd8e8"></span>
+</header>
+
+<main>
+<div id="err"></div>
+
+<div class="card" id="login">
+  <label>पासवर्ड</label>
+  <div class="rowflex">
+    <input type="password" id="pw" placeholder="ADMIN_PASS" style="width:240px">
+    <button class="btn" id="go">खोलिए</button>
+    <label style="margin:0;font-weight:400" class="k">
+      <input type="checkbox" id="remember" checked> इस ब्राउज़र में याद रखें</label>
+  </div>
+  <div class="k" style="margin-top:8px">पासवर्ड <code>website\.env</code> की
+    <code>ADMIN_PASS</code> में है। यह पन्ना सिर्फ़ उसी कंप्यूटर पर खुलता है
+    जहाँ वेबसाइट चल रही है।</div>
+</div>
+
+<div id="panel" class="hide">
+  <div class="stats" id="stats"></div>
+  <div class="card">
+    <div class="rowflex">
+      <select id="fstatus"><option value="">— सब हालत —</option></select>
+      <input type="text" id="fq" placeholder="नाम / मोबाइल / निकाय / ऑर्डर नं." style="width:250px">
+      <button class="btn ghost sm" id="refresh">↻ ताज़ा करें</button>
+      <a class="btn ghost sm" id="csv" href="#" style="text-decoration:none">⬇ CSV (Excel)</a>
+      <span class="k" id="cnt"></span>
+    </div>
+  </div>
+  <div class="tblwrap"><table id="tbl"></table></div>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let PW='',SH={};
+const K='sv_admin_pw';
+
+async function j(u,o){const r=await fetch(u,o);let d;try{d=await r.json()}catch(e){throw new Error('जवाब नहीं आया')}
+  if(!r.ok||d.error)throw new Error(d.error||('गड़बड़ी '+r.status));return d}
+function err(m){$('#err').innerHTML='<div class="err">'+esc(m)+'</div>'}
+function clearErr(){$('#err').innerHTML=''}
+
+async function load(){
+  const u='/api/admin/orders?pw='+encodeURIComponent(PW)+
+    '&status='+encodeURIComponent($('#fstatus').value)+
+    '&q='+encodeURIComponent($('#fq').value.trim());
+  const d=await j(u);
+  SH=d.status_hi;
+  if(!$('#fstatus').dataset.done){
+    $('#fstatus').innerHTML='<option value="">— सब हालत —</option>'+
+      Object.keys(SH).map(k=>'<option value="'+k+'">'+esc(SH[k])+'</option>').join('');
+    $('#fstatus').dataset.done='1';
+  }
+  const c=d.counts;
+  $('#stats').innerHTML=
+    '<div class="stat"><b>'+c.total+'</b><span>कुल ऑर्डर</span></div>'+
+    '<div class="stat"><b>'+(c.new||0)+'</b><span>नए</span></div>'+
+    '<div class="stat"><b>'+(c.paid||0)+'</b><span>पेमेंट मिला</span></div>'+
+    '<div class="stat"><b>'+(c.done||0)+'</b><span>भेज दी</span></div>'+
+    '<div class="stat"><b>₹'+esc(d.earned)+'</b><span>मिली राशि</span></div>';
+  $('#cnt').textContent=d.rows.length+' पंक्तियाँ';
+  $('#csv').href='/api/admin/orders.csv?pw='+encodeURIComponent(PW)+
+    '&status='+encodeURIComponent($('#fstatus').value)+
+    '&q='+encodeURIComponent($('#fq').value.trim());
+  draw(d.rows);
+}
+function draw(rows){
+  const head=['ऑर्डर नं.','दिनांक','ग्राहक','क्षेत्र','काम','मतदाता','राशि',
+              'डिज़ाइन','प्रत्याशी / चिन्ह','बैनर','संदेश','हालत','अपना नोट'];
+  $('#tbl').innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r=>{
+      const cand=[r.cand_name,r.symbol_name||(r.symbol_file?'अपना लोगो':''),
+                  r.evm?('EVM '+r.evm):''].filter(Boolean).join(' · ');
+      return '<tr data-c="'+esc(r.code)+'">'+
+      '<td class="nw"><b>'+esc(r.code)+'</b></td>'+
+      '<td class="nw k">'+esc(r.created)+'</td>'+
+      '<td class="nw">'+esc(r.cust_name)+'<div class="k">'+
+        '<a href="https://wa.me/91'+esc(r.cust_phone)+'" target="_blank">'+esc(r.cust_phone)+'</a></div></td>'+
+      '<td>'+esc(r.body)+(r.ward?('<div class="k">वार्ड '+esc(r.ward)+'</div>'):'')+'</td>'+
+      '<td class="k">'+esc(r.scope_hi)+'</td>'+
+      '<td class="amt">'+Number(r.voters||0).toLocaleString('en-IN')+'</td>'+
+      '<td class="amt">₹'+esc(r.amount_rs)+'<div class="k">'+r.rate_paise+' पैसे</div></td>'+
+      '<td class="nw">'+esc(r.template)+'</td>'+
+      '<td>'+esc(cand)+'</td>'+
+      '<td>'+banners(r)+'</td>'+
+      '<td class="k">'+esc(r.note||'')+'</td>'+
+      '<td class="nw"><select class="st">'+Object.keys(SH).map(k=>
+        '<option value="'+k+'"'+(k===r.status?' selected':'')+'>'+esc(SH[k])+'</option>').join('')+'</select></td>'+
+      '<td><input type="text" class="an" value="'+esc(r.admin_note||'')+'" style="width:150px"></td>'+
+      '</tr>'}).join('')+'</tbody>';
+  $$('#tbl .st').forEach(e=>e.onchange=ev=>save(ev.target,{status:ev.target.value}));
+  $$('#tbl .an').forEach(e=>e.onchange=ev=>save(ev.target,{admin_note:ev.target.value}));
+}
+function banners(r){
+  let h=r.banner_file?('<img class="bn" src="/uploads/'+encodeURIComponent(r.banner_file)+
+    '" title="साझा बैनर">'):'';
+  const wb=r.ward_banners||{};
+  const ks=Object.keys(wb);
+  if(ks.length){
+    h+='<div class="k" style="margin-top:3px">वार्ड-वार '+ks.length+'</div>'+
+       '<div style="display:flex;gap:3px;flex-wrap:wrap;max-width:190px">'+
+       ks.map(c=>'<img class="bn" style="height:26px" title="वार्ड कोड '+esc(c)+
+         '" src="/uploads/'+encodeURIComponent(wb[c])+'">').join('')+'</div>';
+  }
+  return h||'—';
+}
+async function save(el,kw){
+  const code=el.closest('tr').dataset.c;
+  el.style.borderColor='#bbb';
+  try{await j('/api/admin/order',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(Object.assign({pw:PW,code:code},kw))});
+    el.style.borderColor='#12805c';clearErr();
+    setTimeout(()=>{el.style.borderColor=''},900);}
+  catch(e){err(e.message);el.style.borderColor='#c33'}
+}
+async function open_(){
+  PW=$('#pw').value;
+  try{
+    await load();
+    if($('#remember').checked){try{localStorage.setItem(K,PW)}catch(e){}}
+    $('#login').classList.add('hide');$('#panel').classList.remove('hide');
+    $('#who').textContent='खुला हुआ';clearErr();
+  }catch(e){err(e.message)}
+}
+$('#go').onclick=open_;
+$('#pw').onkeydown=e=>{if(e.key==='Enter')open_()};
+$('#refresh').onclick=()=>load().catch(e=>err(e.message));
+$('#fstatus').onchange=()=>load().catch(e=>err(e.message));
+let t=null;$('#fq').oninput=()=>{clearTimeout(t);t=setTimeout(()=>load().catch(e=>err(e.message)),350)};
+(function(){try{const p=localStorage.getItem(K);if(p){$('#pw').value=p;open_()}}catch(e){}})();
+</script>
+</body>
+</html>
