@@ -1,0 +1,706 @@
+[
+ {
+  "id": "p01",
+  "kind": "party",
+  "group": "राष्ट्रीय दल",
+  "party": "आम आदमी पार्टी",
+  "name": "झाडू",
+  "file": "p01.png"
+ },
+ {
+  "id": "p02",
+  "kind": "party",
+  "group": "राष्ट्रीय दल",
+  "party": "बहुजन समाज पार्टी",
+  "name": "हाथी",
+  "file": "p02.png"
+ },
+ {
+  "id": "p03",
+  "kind": "party",
+  "group": "राष्ट्रीय दल",
+  "party": "भारतीय जनता पार्टी",
+  "name": "कमल",
+  "file": "p03.png"
+ },
+ {
+  "id": "p04",
+  "kind": "party",
+  "group": "राष्ट्रीय दल",
+  "party": "कम्युनिस्ट पार्टी ऑफ इण्डिया (मार्क्सिस्ट)",
+  "name": "हथौड़ा, हँसिया और सितारा",
+  "file": "p04.png"
+ },
+ {
+  "id": "p05",
+  "kind": "party",
+  "group": "राष्ट्रीय दल",
+  "party": "इण्डियन नेशनल कांग्रेस",
+  "name": "हाथ",
+  "file": "p05.png"
+ },
+ {
+  "id": "p06",
+  "kind": "party",
+  "group": "राष्ट्रीय दल",
+  "party": "नेशनल पीपुल्स पार्टी",
+  "name": "किताब",
+  "file": "p06.png"
+ },
+ {
+  "id": "p07",
+  "kind": "party",
+  "group": "राज्यीय दल (राजस्थान)",
+  "party": "राष्ट्रीय लोकतांत्रिक पार्टी",
+  "name": "बोतल",
+  "file": "p07.png"
+ },
+ {
+  "id": "p08",
+  "kind": "party",
+  "group": "राज्यीय दल (राजस्थान)",
+  "party": "भारत आदिवासी पार्टी",
+  "name": "हॉकी और बॉल",
+  "file": "p08.png"
+ },
+ {
+  "id": "c01",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "प्रेस",
+  "file": "c01.png"
+ },
+ {
+  "id": "c02",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "स्लेट",
+  "file": "c02.png"
+ },
+ {
+  "id": "c03",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "कटहल",
+  "file": "c03.png"
+ },
+ {
+  "id": "c04",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "जुराबें",
+  "file": "c04.png"
+ },
+ {
+  "id": "c05",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "केतली",
+  "file": "c05.png"
+ },
+ {
+  "id": "c06",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "सोफा",
+  "file": "c06.png"
+ },
+ {
+  "id": "c07",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "भिंडी",
+  "file": "c07.png"
+ },
+ {
+  "id": "c08",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "हेलमेट",
+  "file": "c08.png"
+ },
+ {
+  "id": "c09",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "लेडी पर्स",
+  "file": "c09.png"
+ },
+ {
+  "id": "c10",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "स्टूल",
+  "file": "c10.png"
+ },
+ {
+  "id": "c11",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "कुण्डी",
+  "file": "c11.png"
+ },
+ {
+  "id": "c12",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "झूला",
+  "file": "c12.png"
+ },
+ {
+  "id": "c13",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "लैटर बाक्स",
+  "file": "c13.png"
+ },
+ {
+  "id": "c14",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "सिरिंज",
+  "file": "c14.png"
+ },
+ {
+  "id": "c15",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "माचिस की डिब्बी",
+  "file": "c15.png"
+ },
+ {
+  "id": "c16",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "मेज",
+  "file": "c16.png"
+ },
+ {
+  "id": "c17",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "माइक",
+  "file": "c17.png"
+ },
+ {
+  "id": "c18",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "टैण्ट",
+  "file": "c18.png"
+ },
+ {
+  "id": "c19",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "कड़ाही",
+  "file": "c19.png"
+ },
+ {
+  "id": "c20",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "कैमरा",
+  "file": "c20.png"
+ },
+ {
+  "id": "c21",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "नाशपाती",
+  "file": "c21.png"
+ },
+ {
+  "id": "c22",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "चिमटा",
+  "file": "c22.png"
+ },
+ {
+  "id": "c23",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "ट्यूब लाइट",
+  "file": "c23.png"
+ },
+ {
+  "id": "c24",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "दाँत ब्रुश",
+  "file": "c24.png"
+ },
+ {
+  "id": "c25",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "मूसल और खरल",
+  "file": "c25.png"
+ },
+ {
+  "id": "c26",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "टूथपेस्ट",
+  "file": "c26.png"
+ },
+ {
+  "id": "c27",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "पेट्रोल पम्प",
+  "file": "c27.png"
+ },
+ {
+  "id": "c28",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "ट्रक",
+  "file": "c28.png"
+ },
+ {
+  "id": "c29",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "करनी",
+  "file": "c29.png"
+ },
+ {
+  "id": "c30",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "टायर",
+  "file": "c30.png"
+ },
+ {
+  "id": "c31",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "बिस्कुट",
+  "file": "c31.png"
+ },
+ {
+  "id": "c32",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "छड़ी",
+  "file": "c32.png"
+ },
+ {
+  "id": "c33",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "प्रैशर कुकर",
+  "file": "c33.png"
+ },
+ {
+  "id": "c34",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "दीवार खूंटी",
+  "file": "c34.png"
+ },
+ {
+  "id": "c35",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "रेजर",
+  "file": "c35.png"
+ },
+ {
+  "id": "c36",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "अखरोट",
+  "file": "c36.png"
+ },
+ {
+  "id": "c37",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "खिड़की",
+  "file": "c37.png"
+ },
+ {
+  "id": "c38",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "तरबूज",
+  "file": "c38.png"
+ },
+ {
+  "id": "c39",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "रोड रोलर",
+  "file": "c39.png"
+ },
+ {
+  "id": "c40",
+  "kind": "chairman",
+  "group": "अध्यक्ष पद — मुक्त प्रतीक",
+  "party": "",
+  "name": "पानी का टैंक",
+  "file": "c40.png"
+ },
+ {
+  "id": "w01",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "अलमारी",
+  "file": "w01.png"
+ },
+ {
+  "id": "w02",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "चप्पलें",
+  "file": "w02.png"
+ },
+ {
+  "id": "w03",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "सेब",
+  "file": "w03.png"
+ },
+ {
+  "id": "w04",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "कोट",
+  "file": "w04.png"
+ },
+ {
+  "id": "w05",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "गुब्बारा",
+  "file": "w05.png"
+ },
+ {
+  "id": "w06",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "चारपाई",
+  "file": "w06.png"
+ },
+ {
+  "id": "w07",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "चूड़ियाँ",
+  "file": "w07.png"
+ },
+ {
+  "id": "w08",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "मिक्सी",
+  "file": "w08.png"
+ },
+ {
+  "id": "w09",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "मोतियों का हार",
+  "file": "w09.png"
+ },
+ {
+  "id": "w10",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "पेंसिल डिब्बा",
+  "file": "w10.png"
+ },
+ {
+  "id": "w11",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "बेंच",
+  "file": "w11.png"
+ },
+ {
+  "id": "w12",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "तकिया",
+  "file": "w12.png"
+ },
+ {
+  "id": "w13",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "आदमी व पाल युक्त नौका",
+  "file": "w13.png"
+ },
+ {
+  "id": "w14",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "बिजली का खंभा",
+  "file": "w14.png"
+ },
+ {
+  "id": "w15",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "बक्सा",
+  "file": "w15.png"
+ },
+ {
+  "id": "w16",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "बाँसुरी",
+  "file": "w16.png"
+ },
+ {
+  "id": "w17",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "ईंटें",
+  "file": "w17.png"
+ },
+ {
+  "id": "w18",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "फ्राक",
+  "file": "w18.png"
+ },
+ {
+  "id": "w19",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "बाल्टी",
+  "file": "w19.png"
+ },
+ {
+  "id": "w20",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "रेफ्रिजरेटर",
+  "file": "w20.png"
+ },
+ {
+  "id": "w21",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "लिफाफा",
+  "file": "w21.png"
+ },
+ {
+  "id": "w22",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "टेलीविजन",
+  "file": "w22.png"
+ },
+ {
+  "id": "w23",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "फव्वारा",
+  "file": "w23.png"
+ },
+ {
+  "id": "w24",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "टेलीफोन",
+  "file": "w24.png"
+ },
+ {
+  "id": "w25",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "फूलगोभी",
+  "file": "w25.png"
+ },
+ {
+  "id": "w26",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "गैस का चूल्हा",
+  "file": "w26.png"
+ },
+ {
+  "id": "w27",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "जंजीर",
+  "file": "w27.png"
+ },
+ {
+  "id": "w28",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "टॉफियाँ",
+  "file": "w28.png"
+ },
+ {
+  "id": "w29",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "चक्की",
+  "file": "w29.png"
+ },
+ {
+  "id": "w30",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "साइकिल पम्प",
+  "file": "w30.png"
+ },
+ {
+  "id": "w31",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "अंगूर",
+  "file": "w31.png"
+ },
+ {
+  "id": "w32",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "आरी",
+  "file": "w32.png"
+ },
+ {
+  "id": "w33",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "हरी मिर्च",
+  "file": "w33.png"
+ },
+ {
+  "id": "w34",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "स्कूल का बस्ता",
+  "file": "w34.png"
+ },
+ {
+  "id": "w35",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "हाथ गाड़ी",
+  "file": "w35.png"
+ },
+ {
+  "id": "w36",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "कैंची",
+  "file": "w36.png"
+ },
+ {
+  "id": "w37",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "हारमोनियम",
+  "file": "w37.png"
+ },
+ {
+  "id": "w38",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "सिलाई की मशीन",
+  "file": "w38.png"
+ },
+ {
+  "id": "w39",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "आइस क्रीम",
+  "file": "w39.png"
+ },
+ {
+  "id": "w40",
+  "kind": "ward",
+  "group": "वार्ड — मुक्त प्रतीक",
+  "party": "",
+  "name": "जूता",
+  "file": "w40.png"
+ }
+]
