@@ -1,0 +1,27 @@
+# Render.com — यही फ़ाइल पढ़कर Render सब अपने-आप सेट कर लेता है।
+# चाबियाँ (DATA_KEY, ADMIN_PASS) यहाँ नहीं लिखीं — वे आप Render के पन्ने पर
+# अपने हाथ से भरेंगे (sync: false का यही मतलब है)।
+services:
+  - type: web
+    name: saubhagya-namuna-slip
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: APP_HOST
+        value: "0.0.0.0"
+      - key: ADMIN_LOCAL_ONLY      # 0 = मोबाइल/कहीं से भी /admin खुलेगा (पासवर्ड लगेगा)
+        value: "0"
+      - key: WHATSAPP_NUMBER
+        value: "9983333119"
+      - key: MAX_SAMPLE_ROWS
+        value: "24"
+      - key: PRICE_SLABS
+        value: "10000:15,20000:14,30000:13,40000:12,50000:11,*:10"
+      - key: DATA_KEY              # आप भरेंगे
+        sync: false
+      - key: ADMIN_PASS            # आप भरेंगे
+        sync: false
